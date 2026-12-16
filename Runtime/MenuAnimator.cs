@@ -11,6 +11,8 @@ namespace HunterAllen.Menus
 
         public AnimationCurve _animationCurve;
 
+        public bool _useUnscaledTime;
+
         [Header("Canvas")]
         public float _offAlpha = 0f;
 
@@ -104,7 +106,7 @@ namespace HunterAllen.Menus
 
             while (elapsedTime < _animationLength)
             {
-                elapsedTime += Time.deltaTime;
+                elapsedTime += _useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
 
                 _menu.CanvasGroup.alpha = Mathf.MoveTowards(_currentAlpha, _finalAlpha, _animationCurve.Evaluate(elapsedTime / _animationLength));
                 _transform.localPosition = Vector2.Lerp(_currentPos, _finalPos, _animationCurve.Evaluate(elapsedTime / _animationLength));
