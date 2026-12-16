@@ -54,7 +54,7 @@ namespace HunterAllen.Menus
 
             _menu.CanvasGroup.alpha = _menu.IsMenuActive ? _onAlpha : _offAlpha;
             _transform.localPosition = _initialPosition + (_menu.IsMenuActive ? _positionOffset : Vector2.zero);
-            _transform.localScale = _initialSize + (_menu.IsMenuActive ? _sizeOffset : Vector2.zero);
+            _transform.localScale = (Vector3)(_initialSize + (_menu.IsMenuActive ? _sizeOffset : Vector2.zero)) + Vector3.forward;
 
             _initAlpha = _menu.CanvasGroup.alpha;
             _initPos = _transform.localPosition;
@@ -108,7 +108,7 @@ namespace HunterAllen.Menus
 
                 _menu.CanvasGroup.alpha = Mathf.MoveTowards(_currentAlpha, _finalAlpha, _animationCurve.Evaluate(elapsedTime / _animationLength));
                 _transform.localPosition = Vector2.Lerp(_currentPos, _finalPos, _animationCurve.Evaluate(elapsedTime / _animationLength));
-                _transform.localScale = Vector2.Lerp(_currentSize, _finalSize, _animationCurve.Evaluate(elapsedTime / _animationLength));
+                _transform.localScale = Vector3.Lerp(_currentSize, _finalSize, _animationCurve.Evaluate(elapsedTime / _animationLength)) + Vector3.forward;
 
                 yield return new WaitForEndOfFrame();
             }

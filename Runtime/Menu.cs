@@ -57,6 +57,13 @@ namespace HunterAllen.Menus
                 CanvasGroup = GetComponent<CanvasGroup>();
             }
         }
+
+        [ContextMenu("Add Canvas Group")]
+        void AddCanvasGroup()
+        {
+            if (CanvasGroup != null) return;
+            CanvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
 #endif
     }
 }
